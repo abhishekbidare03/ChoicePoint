@@ -1,0 +1,61 @@
+/* Light mode base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: #f8fafc; min-height: 100dvh; overflow-x: hidden; }
+
+/* Panels and Cards */
+.glass {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  border-radius: 1rem;
+}
+.glass-strong {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+  border-radius: 1.5rem;
+}
+
+/* Gradients */
+.gradient-text {
+  background: linear-gradient(135deg, #059669, #0284c7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-border {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+/* Animations */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-slide-up { animation: slide-up 0.4s ease-out forwards; }
+.animate-fade-in { animation: fade-in 0.4s ease-out forwards; }
+
+/* Camera */
+.camera-viewfinder { position: relative; overflow: hidden; border-radius: 1rem; background: #e2e8f0; border: 1px solid #cbd5e1; }
+.camera-viewfinder video { width: 100%; height: 100%; object-fit: cover; }
+
+/* Score */
+.score-ring { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.score-ring svg { transform: rotate(-90deg); }
+.score-ring .value { font-weight: 700; font-size: 0.85rem; }
+
+/* Context Pills */
+.context-pill { transition: all 0.2s ease; border: 1px solid #e2e8f0; background: #ffffff; }
+.context-pill:hover { border-color: #cbd5e1; }
+.context-pill.active { border-color: #059669; box-shadow: 0 4px 12px rgba(5,150,105,0.1); }
+
+/* Overlays */
+.friction-overlay { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }

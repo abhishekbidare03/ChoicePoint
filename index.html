@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <meta name="description" content="ChoicePoint — Zero-Typing Food Decision Coach. Snap your food, set your context, get instant AI recommendations." />
+  <title>ChoicePoint — Smart Food Decisions</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'cp-bg': '#f8fafc',
+            'cp-surface': '#ffffff',
+            'cp-border': '#e2e8f0',
+            'cp-emerald': '#059669',
+            'cp-cyan': '#0284c7',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- ================================================================
+       FIREBASE INITIALIZATION (Official CDN Module approach)
+       Replace the config values below with your Firebase project config.
+       Get from: Firebase Console → Project Settings → Your Apps → SDK setup
+       ================================================================ -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged,
+    } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      collection,
+      query,
+      orderBy,
+      limit,
+      getDocs,
+      serverTimestamp,
+    } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+    // ── YOUR FIREBASE CONFIG ──────────────────────────────────────────
+    const firebaseConfig = {
+      apiKey: "AIzaSyB9Js1KcmoQvZKRKT1TwjQxGGzoFcwzvkQ",
+      authDomain: "choicepoint.firebaseapp.com",
+      projectId: "choicepoint",
+      storageBucket: "choicepoint.firebasestorage.app",
+      messagingSenderId: "537598922845",
+      appId: "1:537598922845:web:be496ff671f04935d73db4"
+    };
+    // ─────────────────────────────────────────────────────────────────
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+    // Expose on window so React app can use them synchronously
+    window.__firebase = {
+      auth,
+      db,
+      googleProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged,
+      firestoreOps: {
+        doc, getDoc, setDoc, addDoc, collection,
+        query, orderBy, limit, getDocs, serverTimestamp,
+      },
+    };
+
+    // Signal React that Firebase is ready
+    window.dispatchEvent(new Event('firebase-ready'));
+    console.log('✅ Firebase initialized');
+  </script>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<body class="bg-cp-bg text-slate-900 font-sans antialiased">
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
