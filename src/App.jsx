@@ -30,11 +30,15 @@ export default function App() {
       setUser(u);
       if (u) {
         try {
-          const p = await getProfile(u.uid);
+          // Add 3s timeout so Firestore doesn't hang the app
+          const p = await Promise.race([
+            getProfile(u.uid),
+            new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 3000))
+          ]);
           if (!p) setShowOnboarding(true);
           else setProfile(p);
         } catch (e) {
-          console.error(e);
+          console.warn('Profile fetch failed or timed out:', e);
           setShowOnboarding(true);
         }
       }
