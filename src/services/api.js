@@ -1,4 +1,4 @@
-const API_BASE = '';
+const API_BASE = 'http://localhost:3001';
 
 /**
  * Sends a food image to the backend for AI analysis.
